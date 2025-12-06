@@ -1,0 +1,101 @@
+using System;
+
+// Clase Circulo para representar un círculo geométrico
+public class Circulo
+{
+    // Atributo privado que almacena el radio del círculo
+    private double radio;
+
+    // Constructor que inicializa el radio del círculo
+    public Circulo(double radio)
+    {
+        // this.radio se refiere al atributo privado de la clase
+        this.radio = radio;
+    }
+
+    // Método para obtener el valor del radio
+    // Se usa para mantener el principio de encapsulamiento
+    public double ObtenerRadio()
+    {
+        return radio;
+    }
+
+    // Método para calcular el área del círculo
+    // Fórmula: área = π * radio^2
+    public double CalcularArea()
+    {
+        return Math.PI * radio * radio;
+    }
+
+    // Método para calcular el perímetro (circunferencia) del círculo
+    // Fórmula: perímetro = 2 * π * radio
+    public double CalcularPerimetro()
+    {
+        return 2 * Math.PI * radio;
+    }
+}
+
+// Clase Rectangulo para representar un rectángulo geométrico
+public class Rectangulo
+{
+    // Atributos privados que almacenan base y altura
+    private double baseRectangulo;
+    private double altura;
+
+    // Constructor que inicializa base y altura del rectángulo
+    public Rectangulo(double baseRectangulo, double altura)
+    {
+        this.baseRectangulo = baseRectangulo;
+        this.altura = altura;
+    }
+
+    // Método para obtener la base del rectángulo
+    public double ObtenerBase()
+    {
+        return baseRectangulo;
+    }
+
+    // Método para obtener la altura del rectángulo
+    public double ObtenerAltura()
+    {
+        return altura;
+    }
+
+    // Método para calcular el área del rectángulo
+    // Fórmula: área = base * altura
+    public double CalcularArea()
+    {
+        return baseRectangulo * altura;
+    }
+
+    // Método para calcular el perímetro del rectángulo
+    // Fórmula: perímetro = 2 * (base + altura)
+    public double CalcularPerimetro()
+    {
+        return 2 * (baseRectangulo + altura);
+    }
+}
+
+// Clase principal para probar las figuras
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        // Crear un círculo con radio 5
+        Circulo miCirculo = new Circulo(5);
+        Console.WriteLine("CÍRCULO");
+        Console.WriteLine("Radio: " + miCirculo.ObtenerRadio());
+        Console.WriteLine("Área: " + miCirculo.CalcularArea());
+        Console.WriteLine("Perímetro: " + miCirculo.CalcularPerimetro());
+        
+        Console.WriteLine();
+
+        // Crear un rectángulo de base 10 y altura 4
+        Rectangulo miRectangulo = new Rectangulo(10, 4);
+        Console.WriteLine("RECTÁNGULO");
+        Console.WriteLine("Base: " + miRectangulo.ObtenerBase());
+        Console.WriteLine("Altura: " + miRectangulo.ObtenerAltura());
+        Console.WriteLine("Área: " + miRectangulo.CalcularArea());
+        Console.WriteLine("Perímetro: " + miRectangulo.CalcularPerimetro());
+    }
+}
